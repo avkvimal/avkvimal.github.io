@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIMAL A V K — Software Engineer & Data Analyst</title>
+  <!-- Load Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Configure Tailwind for class-based dark mode and Inter font -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0a1120',
+              800: '#0f172a',
+              700: '#1e293b',
+            },
+            accent: {
+              500: '#3b82f6',
+              600: '#2563eb',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-navy-900 dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-50 w-full bg-white/80 dark:bg-navy-900/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand / Logo -->
+      <a href="#hero" class="text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-accent-600 text-white text-sm font-bold">VA</span>
+        <span>VIMAL A VK</span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#about" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">About</a>
+        <a href="#projects" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">Projects</a>
+        <a href="#skills" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">Skills</a>
+        <a href="#education" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">Education</a>
+        <a href="#contact" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Actions: Theme Toggle & Mobile Menu Button -->
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode"
+          class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="iconSun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="iconMoon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Open menu"
+          class="md:hidden p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">About</a>
+      <a href="#projects" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Projects</a>
+      <a href="#skills" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Skills</a>
+      <a href="#education" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Education</a>
+      <a href="#contact" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800">Contact</a>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+    <!-- Hero Section -->
+    <section id="hero" class="py-16 sm:py-24 lg:py-28 flex flex-col items-start">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-accent-500/10 text-accent-600 dark:text-accent-500 border border-accent-500/20 mb-6">
+        <span class="w-2 h-2 rounded-full bg-accent-500"></span>
+        Open to Software Engineer & Data Analyst Opportunities
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+        VIMAL A VK
+      </h1>
+      <p class="mt-3 text-xl sm:text-2xl font-semibold text-accent-600 dark:text-accent-500">
+        Software Engineer & Data Analyst | Python, Flask, Vue.js, SQL, ML & RAG
+      </p>
+      <p class="mt-5 max-w-2xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed">
+        Dual-degree student pursuing a B.S. in Data Science & Applications (Hons.) at IIT Madras (CGPA: 6.12/10) and B.E. in CSE with AI & Robotics at Sathyabama Institute of Science and Technology (CGPA: 8.55/10). Experienced in building full-stack web apps, supervised ML models, RAG pipelines, and SQL-backed data systems.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#projects"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-accent-600 hover:bg-accent-500 text-white font-semibold text-sm shadow-sm transition-colors">
+          View Projects
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href="#contact"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-900 dark:text-white border border-slate-300 dark:border-slate-700 font-semibold text-sm transition-colors">
+          Contact Me
+        </a>
+        <a href="https://github.com/avkvimal" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 dark:bg-slate-100 hover:bg-slate-800 dark:hover:bg-white text-white dark:text-slate-900 font-semibold text-sm transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.05 11.05 0 015.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://kaggle.com/vimalavk" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-semibold text-sm shadow-sm transition-colors">
+          Kaggle
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-4">
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">About Me</h2>
+          <p class="mt-2 text-sm text-slate-500 dark:text-slate-400">Chennai, Tamil Nadu, India</p>
+        </div>
+        <div class="lg:col-span-8">
+          <div class="p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <p class="text-slate-600 dark:text-slate-300 leading-relaxed text-base sm:text-lg">
+              Software Engineer & Data Analytics enthusiast pursuing a dual degree in Data Science (IIT Madras) and Computer Science with AI & Robotics (Sathyabama Institute of Science and Technology). Hands-on experience building full-stack Flask/Vue.js applications, supervised machine learning models, retrieval-augmented generation (RAG) pipelines, and SQL-backed data systems. Skilled in Python, SQL, statistical analysis, and translating technical outputs into clear business insights.
+            </p>
+            <div class="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-100 dark:border-slate-700/60">
+              <div>
+                <div class="text-2xl font-bold text-accent-600 dark:text-accent-500">5</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Featured Full-Stack & AI/ML Projects</div>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-accent-600 dark:text-accent-500">2</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Concurrent Degrees (IITM & Sathyabama)</div>
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <div class="text-2xl font-bold text-accent-600 dark:text-accent-500">2027</div>
+                <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Class of 2027 Cohort</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Projects</h2>
+          <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Selected full-stack, machine learning, RAG, and AI analytics work.</p>
+        </div>
+
+        <!-- Interactive Filter Buttons -->
+        <div id="projectFilters" class="flex flex-wrap gap-2">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-accent-600 text-white transition-colors">All</button>
+          <button type="button" data-filter="fullstack" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">Full-Stack</button>
+          <button type="button" data-filter="ai" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">AI & Data</button>
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Project 1: Thānundi -->
+        <article data-tags="fullstack all" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-accent-500/60 transition-all">
+                Thānundi — Vehicle Parking Management System
+              </h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Multi-role parking management web application for administrators and users featuring Flask session authentication, role-protected routes, hashed credentials, automatic spot allocation, duration-based fee calculation, booking history, and dashboard analytics.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Flask</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">SQLAlchemy</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">SQLite</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Bootstrap 5</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Chart.js</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60">
+            <a href="https://github.com/avkvimal/vehicle-parking-app-v1" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 dark:text-accent-500 hover:underline">
+              View on GitHub
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: HMS V2 -->
+        <article data-tags="fullstack all" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-accent-500/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                Hospital Management System (HMS) V2
+              </h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Comprehensive role-based hospital platform with separate Admin, Doctor, and Patient workflows for managing profiles, appointments with conflict prevention, and treatment records. Integrated Redis caching for frequently accessed data and Celery with Redis for daily appointment reminders and monthly doctor activity reports.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Flask</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Vue.js</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">SQLite</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Celery</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Redis</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Bootstrap</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60">
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 dark:text-slate-500">
+              Full-Stack Architecture · Async Jobs
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 3: Geo-Fenced Attendance & AI Analytics -->
+        <article data-tags="fullstack ai all" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-accent-500/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                Geo-Fenced Attendance & AI Analytics
+              </h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Multi-view analytics web app (Student, Staff, Admin) featuring browser geofence validation, automated data-quality checks (duplicates/missing values), composite risk scoring, read-only filtering, and LLM stakeholder briefs with rule-based fallbacks.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">JavaScript</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">HTML/CSS</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">OpenAI API</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Gemini API</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60">
+            <a href="https://github.com/23f2005201/geo-fenced-attendance-ai-analytics" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-sm font-semibold text-accent-600 dark:text-accent-500 hover:underline">
+              View on GitHub
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4: Workspace Price Tier Prediction Model -->
+        <article data-tags="ai all" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-accent-500/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                Workspace Price Tier Prediction Model
+              </h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Built a supervised classification model to predict workspace pricing tiers; performed exploratory data analysis (EDA), imputation, feature engineering, and hyperparameter tuning to identify key pricing drivers.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">ML</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Classification</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">EDA</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60">
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 dark:text-slate-500">
+              Supervised ML · Feature Engineering
+            </span>
+          </div>
+        </article>
+
+        <!-- Project 5: SmartHR RAG Assistant -->
+        <article data-tags="ai all" class="project-card flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-accent-500/60 transition-all">
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                SmartHR: RAG-Powered HR Assistant
+              </h3>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              Developed a retrieval-augmented generation (RAG) pipeline using Meta's Llama model with document chunking and vector retrieval to answer HR policy queries accurately.
+            </p>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Python</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Llama</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">RAG</span>
+              <span class="px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">Prompt Engineering</span>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/60">
+            <span class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 dark:text-slate-500">
+              Open-Source LLMs · Vector Retrieval
+            </span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Skills Section -->
+    <section id="skills" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Technical Skills</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-8">Technologies and tools I use across software engineering, ML, and data analytics.</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Category 1 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-500 mb-4">Languages & Data</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Python</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">SQL (PostgreSQL, MySQL)</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">JavaScript</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">C</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Rust</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Bash</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">HTML5</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">CSS3</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Jinja2</span>
+          </div>
+        </div>
+
+        <!-- Category 2 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-500 mb-4">Backend & Databases</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Flask</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Flask-SQLAlchemy</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">SQLite</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Flask-WTF</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">WTForms</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Werkzeug</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">REST APIs</span>
+          </div>
+        </div>
+
+        <!-- Category 3 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-500 mb-4">ML & Analytics</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Regression</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Classification</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">EDA</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Feature Engineering</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Model Validation</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">KPI Reporting</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Chart.js</span>
+          </div>
+        </div>
+
+        <!-- Category 4 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-500 mb-4">Generative AI & Tools</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">RAG</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Llama (Open-Source LLMs)</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">OpenAI & Gemini APIs</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Prompt Engineering</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Git</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Linux</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">MATLAB</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">MS Office</span>
+          </div>
+        </div>
+
+        <!-- Category 5 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm sm:col-span-2 lg:col-span-2">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-accent-600 dark:text-accent-500 mb-4">Frontend & Async Systems</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Vue.js</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Bootstrap 5</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Font Awesome</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Celery</span>
+            <span class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700/70">Redis</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education Timeline Section -->
+    <section id="education" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mb-2">Education</h2>
+      <p class="text-sm text-slate-500 dark:text-slate-400 mb-8">Academic background and concurrent undergraduate programs.</p>
+
+      <div class="relative border-l-2 border-slate-200 dark:border-slate-700 ml-3 space-y-8 pl-7">
+        <!-- Education 1 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-4 h-4 rounded-full bg-accent-600 border-4 border-slate-50 dark:border-navy-900"></span>
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">B.S. Data Science and Applications (Hons.)</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-500/10 text-accent-600 dark:text-accent-500 w-fit">2023 – Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Indian Institute of Technology Madras, Chennai</p>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">CGPA: 6.12 / 10</p>
+          </div>
+        </div>
+
+        <!-- Education 2 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-4 h-4 rounded-full bg-accent-600 border-4 border-slate-50 dark:border-navy-900"></span>
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">B.E. Computer Science and Engineering with AI and Robotics</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-accent-500/10 text-accent-600 dark:text-accent-500 w-fit">2023 – Present</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Sathyabama Institute of Science and Technology, Chennai</p>
+            <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-2">CGPA: 8.55 / 10</p>
+          </div>
+        </div>
+
+        <!-- Education 3 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-slate-50 dark:border-navy-900"></span>
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">Higher Secondary Education</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit">2021 – 2023</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Montfort Anglo Indian Higher Secondary School, Yercaud</p>
+          </div>
+        </div>
+
+        <!-- Education 4 -->
+        <div class="relative">
+          <span class="absolute -left-[35px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 border-4 border-slate-50 dark:border-navy-900"></span>
+          <div class="p-5 rounded-2xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">High School Education</h3>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 w-fit">2020 – 2021</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">Montfort Anglo Indian Higher Secondary School, Yercaud</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-12 border-t border-slate-200 dark:border-slate-800">
+      <div class="p-8 sm:p-10 rounded-3xl bg-white dark:bg-navy-800 border border-slate-200 dark:border-slate-800 shadow-sm text-center">
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Get In Touch</h2>
+        <p class="mt-2 max-w-xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Interested in collaborating, discussing a role, or exploring my work? Feel free to reach out directly via email or social links.
+        </p>
+
+        <!-- Copy Email Action -->
+        <div class="mt-6 inline-flex flex-wrap items-center justify-center gap-3 p-2 pl-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+          <span id="emailText" class="text-sm sm:text-base font-medium text-slate-800 dark:text-slate-100">vanakkam@avkvimal.com</span>
+          <button id="copyEmailBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-600 hover:bg-accent-500 text-white text-xs sm:text-sm font-semibold transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copyBtnLabel">Copy Email</span>
+          </button>
+        </div>
+
+        <!-- Secondary Contact Links -->
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="tel:+919363485473" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">+91 93634 85473</a>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <a href="https://in.linkedin.com/in/avkvimal" target="_blank" rel="noopener noreferrer" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">LinkedIn</a>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <a href="https://github.com/avkvimal" target="_blank" rel="noopener noreferrer" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">GitHub</a>
+          <span class="text-slate-300 dark:text-slate-700">•</span>
+          <a href="https://kaggle.com/vimalavk" target="_blank" rel="noopener noreferrer" class="hover:text-accent-600 dark:hover:text-accent-500 transition-colors">Kaggle</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-8 border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <p>&copy; <span id="currentYear"></span> VIMAL A VK. All rights reserved.</p>
+  </footer>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Set current year dynamically
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Theme Toggle with localStorage persistence & system preference default
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Interactive Project Filtering
+    const filterButtons = document.querySelectorAll('#projectFilters .filter-btn');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-accent-600', 'text-white');
+          b.classList.add('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        });
+        btn.classList.remove('bg-slate-200', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-300');
+        btn.classList.add('bg-accent-600', 'text-white');
+
+        projectCards.forEach(card => {
+          const tags = (card.getAttribute('data-tags') || '').split(' ');
+          if (filter === 'all' || tags.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy Email to Clipboard using execCommand fallback for broad iFrame support
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyBtnLabel = document.getElementById('copyBtnLabel');
+    copyEmailBtn.addEventListener('click', () => {
+      const email = document.getElementById('emailText').textContent.trim();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = email;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyBtnLabel.textContent = 'Copied!';
+        setTimeout(() => { copyBtnLabel.textContent = 'Copy Email'; }, 2000);
+      } catch (err) {
+        copyBtnLabel.textContent = 'Select & Copy';
+      }
+      document.body.removeChild(tempInput);
+    });
+  </script>
+</body>
+</html>
